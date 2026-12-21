@@ -77,9 +77,9 @@
         border-radius:14px;
     }
     .example{
-         grid-template-columns: 1fr;
-         margin:20px 11px;
-         gap:15px;
+         grid-template-columns: minmax(0, 1fr);
+        width: auto;
+        margin: 12px;
     }
     .inputdots {
         height: 1.8rem;
@@ -92,5 +92,17 @@
     }
     footer{
         font-size: 10px;
+    }
+    pre {
+        margin: 10px;
+        padding: 12px;
+        font-size: 12px;
+    }
+    /* notes styling */
+    .notes h5{
+    font-size: 15px;
+    }
+    .notes p {
+        font-size: smaller;
     }
 }

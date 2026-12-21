@@ -30,3 +30,14 @@ totop.addEventListener('click', () => {
         behavior: "smooth"
     });
 });
+// ___________
+const op1=document.getElementById("op1");
+let studentName = "Kalpana";
+let marks = 95;
+let output="";
+console.log=function (...values){
+    output+=values.join("")+"\n";
+};
+console.log(studentName);
+console.log(marks);
+op1.textContent=output;
