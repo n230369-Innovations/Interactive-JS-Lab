@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Canteen Ordering</title>
-    <!-- format css -->
+    <!-- cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- css -->
     <link rel="stylesheet" href="css/format.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
     <main>
         <header id="header">
             <h3 id="logo">In the world of <p>interactive js</p></h3>
+            <!-- humburger -->
+            <button class="menu-btn" id="menuBtn">☰</button>
             <nav id="navbar">
                 <a href="#header">Home</a>
                 <a href="#variables">Variables</a>
@@ -18,21 +23,82 @@
                 <a href="#Events">Events</a>
                 <a href="#Event-Triggers">Triggers</a>
                 <a href="#Popup-boxes">Popup's</a>
-                <a href="#shop">FoodMenu</a>
+                <a href="#useCase">FoodMenu</a>
             </nav>
         </header>
+        <section id="hero">
+            <!-- intro content -->
+        </section>
         <!-- section for variable -->
-        <section id="variables">Varibales</section>
+        <section id="variables">
+            <h2 class="heading"> JavaScript Variables and Scope </h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
         <!-- section for functions -->
-        <section id="Functions">Functions</section>
-        <!-- section for variable -->
-        <section id="Events">Events</section>
-        <!-- section for variable -->
-        <section id="Event-Triggers">Event-Triggers</section>
-        <!-- section for variable -->
-        <section id="Popup-boxes">Popup-boxes</section>
-        <!-- section for variable -->
-        <section id="shop">FoodMenu</section>
+        <section id="Functions">
+            <h2 class="heading"> JavaScript Functions </h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>  
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
+        <!-- section for Events -->
+        <section id="Events">
+            <h2 class="heading"> JavaScript Events </h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
+        <!-- section for triggers -->
+        <section id="Event-Triggers">
+            <h2 class="heading"> JavaScript Event Triggers and Event </h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
+        <!-- section for popup-boxes -->
+        <section id="Popup-boxes">
+            <h2 class="heading"> JavaScript Popup Boxes </h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
+        <!-- section for application -->
+        <section id="useCase">
+            <h2 class="heading"> Campus Canteen Ordering System</h2>
+            <div class="notes"></div>
+            <article class="example">
+                <div class="input">
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+                </div>
+                <div class="output"></div>
+            </article>
+        </section>
+        <footer>
+             <p>© 2026 <span>Interactive JS</span> | Explore . Learn . Again Explore</p>
+        </footer>
+        <button id="totop"><i class="fa-solid fa-angles-up"></i></button>
     </main> 
     <script src="js/script.js" defer></script>
 </body>
