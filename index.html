@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/format.css">
     <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/additional.css">
+    <link rel="stylesheet" href="css/application.css">
 </head>
 <body>
     <main>
@@ -590,18 +591,123 @@ console.log("Name:", username);
                 </article>
         </section>
         <!-- section for application -->
+                
         <section id="useCase">
-            <h2 class="heading"> Campus Canteen Ordering System</h2>
-            <div class="notes"></div>
-            <article class="example">
-                <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+            <h2 class="heading">Mini Application</h2>
+
+            <div class="app">
+
+                <div class="apphead">
+                    <h3><i class="fa-solid fa-burger"></i> Food Court</h3>
+                    <button id="cartBtn" class="cartbtn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span id="cartCount">0</span>
+                    </button>
                 </div>
-                <div class="output"></div>
-            </article>
+                <div class="appbody" id="appbody">
+                    <!-- Food Items -->
+                    <div class="itemscontain">
+
+                        <div class="item">
+                            <img src="assets/noodles.jpg" alt="Noodles">
+                            <div class="itemdetails">
+                                <h4>Noodles</h4>
+                                <p>₹100</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>10% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="item">
+                            <img src="assets/biryani.jpg" alt="Chicken Biryani">
+                            <div class="itemdetails">
+                                <h4>Chicken Biryani</h4>
+                                <p>₹150</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>5% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="item">
+                            <img src="assets/dosa.jpg" alt="Masala Dosa">
+                            <div class="itemdetails">
+                                <h4>Masala Dosa</h4>
+                                <p>₹60</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>10% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="item">
+                            <img src="assets/sandwich.jpg" alt="Sandwich">
+                            <div class="itemdetails">
+                                <h4>Sandwich</h4>
+                                <p>₹50</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>5% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="item">
+                            <img src="assets/juice.jpg" alt="Fresh Juice">
+                            <div class="itemdetails">
+                                <h4>Fresh Juice</h4>
+                                <p>₹40</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>0% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="item">
+                            <img src="assets/prawns-biryani.jpg" alt="Prawns Biryani">
+                            <div class="itemdetails">
+                                <h4>Prawns Biryani</h4>
+                                <p>₹180</p>
+                            </div>
+                            <div class="itemaction">
+                                <span>10% OFF</span>
+                                <button class="addBtn"><i class="fa-solid fa-cart-plus"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Cart -->
+                    <div class="cartpanel">
+
+                        <div class="carthead">
+                            <h3>Your Cart</h3>
+                            <button id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+
+                        <div class="cartitems" id="cartItems">
+                            <p class="emptycart">Your cart is empty!</p>
+                        </div>
+
+                        <div class="bill">
+                            <p>Subtotal <span id="subtotal">₹0</span></p>
+                            <p>Discount <span id="discount">₹0</span></p>
+                            <p>GST (5%) <span id="gst">₹0</span></p>
+                            <h3>Total <span id="total">₹0</span></h3>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
         </section>
         <footer>
-             <p>© 2026 <span>Interactive JS</span> | Explore . Learn . Again Explore</p>
+             <h4>© 2026 <span>Interactive JS</span> | Explore . Learn . Again Explore</h4>
         </footer>
         <button id="totop"><i class="fa-solid fa-angles-up"></i></button>
     </main> 
