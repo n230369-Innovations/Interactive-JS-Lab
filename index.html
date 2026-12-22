@@ -6,6 +6,7 @@
     <title>Campus Canteen Ordering</title>
     <!-- cdn -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <!-- css -->
     <link rel="stylesheet" href="css/format.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -13,7 +14,7 @@
     <link rel="stylesheet" href="css/application.css">
 </head>
 <body>
-    <main>
+    <main data-aos="fade-up">
         <header id="header">
             <h3 id="logo">In the world of <p>interactive js</p></h3>
             <!-- humburger -->
@@ -29,7 +30,7 @@
             </nav>
         </header>
         <section id="hero">
-            <div class="hero-animation">
+            <div class="hero-animation" data-aos="flip-left">
                 <lottie-player
                     src="assets/12345.json"
                     background="transparent"
@@ -38,7 +39,7 @@
                     autoplay>
                 </lottie-player>
             </div>
-            <div class="hero-content">
+            <div class="hero-content" data-aos="fade-up">
                 <h1>JavaScript makes web alive.</h1>
                 <p>Explore how code turns ideas into interactive experiences.</p>
                 <a href="#useCase" class="hero-btn">
@@ -47,7 +48,7 @@
             </div>
         </section>
         <!-- section for variable -->
-        <section id="variables">
+        <section id="variables" data-aos="fade-up">
             <h2 class="heading"> JavaScript Variables and Scope </h2>
             <div class="notes">
                 <h5>Variables:</h5>
@@ -135,7 +136,7 @@
 
 
         <!-- section for functions -->
-        <section id="Functions">
+        <section id="Functions" data-aos="fade-up">
             <h2 class="heading"> JavaScript Functions </h2>
             <div class="notes">
                 <h5>Function:</h5>
@@ -284,7 +285,7 @@
             </article>
         </section>
         <!-- section for Events -->
-        <section id="Events">
+        <section id="Events" data-aos="fade-up">
             <h2 class="heading"> JavaScript Events </h2>
             <div class="notes">
                 <h5>JavaScript Events:</h5>
@@ -442,7 +443,7 @@
             </div>
         </article>
         <!-- section for triggers -->
-        <section id="Event-Triggers">
+        <section id="Event-Triggers" data-aos="fade-up">
             <h2 class="heading">JavaScript Event Triggers</h2>
             <div class="notes">
 
@@ -529,7 +530,7 @@ btn.dispatchEvent(customEvent);
             </article>
         </section>
         <!-- section for popup-boxes -->
-        <section id="Popup-boxes">
+        <section id="Popup-boxes" data-aos="fade-up">
             <h2 class="heading">JavaScript Popup Boxes</h2>
 
             <div class="notes">
@@ -592,7 +593,7 @@ console.log("Name:", username);
         </section>
         <!-- section for application -->
                 
-        <section id="useCase">
+        <section id="useCase" data-aos="fade-up">
             <h2 class="heading">Mini Application</h2>
 
             <div class="app">
@@ -719,5 +720,7 @@ console.log("Name:", username);
     <script src="js/popups.js" defer></script>
     <script src="js/application.js" defer></script>
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script> AOS.init(); </script>
 </body>
 </html>
