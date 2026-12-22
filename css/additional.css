@@ -1,0 +1,71 @@
+.event-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid var(--shadow);
+    border-radius: 12px;
+}
+
+.event-demo button,
+.event-demo input,
+.event-demo select {
+    padding: 10px;
+    border: 1px solid var(--shadow);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--content);
+}
+
+#mouseBox {
+    padding: 10px;
+    background: var(--heading);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#liveText{
+    font-size: small;
+    margin-top:1px;
+}
+
+/* trigger demoooo */
+.trigger-demo {
+    padding: 15px;
+    margin: 10px 0;
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+.trigger-demo button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--content);
+    color: white;
+    cursor: pointer;
+}
+/* popups */
+.popup-demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    margin: 10px 0;
+    background: var(--bg);
+    border-radius: 10px;
+}
+
+.popup-demo button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: var(--content);
+    color: white;
+    cursor: pointer;
+}
+
+.popup-demo button:hover {
+    background: var(--heading);
+}

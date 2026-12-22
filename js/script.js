@@ -13,6 +13,12 @@ runButtons.forEach((btn) => {
         const output = article.querySelector('.output');
         output.style.display =
             (output.style.display === 'block' ? 'none' : 'block');
+        // if(output.style.display=='block'){
+        //     btn.innerHTML= "<i class='fa-solid fa-stop'></i>";
+        // }
+        // else{
+        //     btn.innerHTML= "<i class='fa-solid fa-play'></i>";
+        // }
     });
 });
 // ____________ to top________
@@ -31,13 +37,3 @@ totop.addEventListener('click', () => {
     });
 });
 // ___________
-const op1=document.getElementById("op1");
-let studentName = "Kalpana";
-let marks = 95;
-let output="";
-console.log=function (...values){
-    output+=values.join("")+"\n";
-};
-console.log(studentName);
-console.log(marks);
-op1.textContent=output;

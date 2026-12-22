@@ -9,6 +9,7 @@
     <!-- css -->
     <link rel="stylesheet" href="css/format.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/additional.css">
 </head>
 <body>
     <main>
@@ -27,7 +28,22 @@
             </nav>
         </header>
         <section id="hero">
-            <!-- intro content -->
+            <div class="hero-animation">
+                <lottie-player
+                    src="assets/12345.json"
+                    background="transparent"
+                    speed="1"
+                    loop
+                    autoplay>
+                </lottie-player>
+            </div>
+            <div class="hero-content">
+                <h1>JavaScript makes web alive.</h1>
+                <p>Explore how code turns ideas into interactive experiences.</p>
+                <a href="#useCase" class="hero-btn">
+                    Explore
+                </a>
+            </div>
         </section>
         <!-- section for variable -->
         <section id="variables">
@@ -35,67 +51,543 @@
             <div class="notes">
                 <h5>Variables:</h5>
                 <p>A variable is a named container used to store data in a program. JS variables allow us to store, access, modify and reuse information during program execution.</p>
+                <p>JavaScript provides three keywords: <br>
+                    <b>Var : </b><br>
+                    <i>Used to declare a variable.</i><br>
+                    <i>Can be redeclared.</i><br>
+                    <i>Can be reassigned.</i><br>
+                    <i><span>Function-scoped.</span></i><br>
+                    <i>Can be accessed before its declaration due to <span> hoisting</span>, but its value is undefined until the declaration is evaluated.</i>
+                    <br> <b>Let : </b> <br>
+                    <i>Used when a value may change.</i><br>
+                    <i>Cannot be redeclared in the same scope.</i><br>
+                    <i>Can be reassigned.</i><br>
+                    <i><span>Block-scoped</span>.</i>
+                    <br> <b>Const : </b> <br>
+                    <i>Used when a variable should not be reassigned.</i><br>
+                    <i>Cannot be redeclared in the same scope.</i><br>
+                    <i>Cannot be reassigned.</i><br>
+                    <i><span>Block-scoped.</span></i><br>
+                    <i>Must be initialized when declared.</i><br>
+                </p>
+                <p>Use <span>typeof</span> to check the data type.</p>
+                <h5>Scope of variables</h5>
+                <p>Scope determines where a variable can be accessed.
+                   <br> <b>Global scope</b><br>
+                   <i>A variable declared outside functions and blocks can generally be accessed throughout its accessible script or module scope.</i><br>
+                   <br><b>Function Scope</b><br>
+                   <i>Variables declared using var inside a function are accessible within that function.</i>
+                    <br><b>Block scope</b><br>
+                    <i>Variables declared with let and const inside { } are accessible only within that block.</i>
+                    <br><b>Hoisting</b><br>
+                    <i>Hoisting means JavaScript processes declarations before executing the code in their scope.</i><br>
+                    <i><span>var: </span>declaration is hoisted and initialized with undefined.</i><br>
+                    <i><span>let and const: </span>declarations are hoisted but cannot be accessed before initialization. <br>This gives a <span>ReferenceError.</span></i><br>
+                </p>
             </div>
             <article class="example">
                 <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
-<pre>
-<code>
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+<pre><code>
     let studentName = "Kalpana";
     let marks = 95;
     console.log(studentName);
     console.log(marks);
+    //typeof
+    console.log("\nChecking type:");   
+    let age = 20; console.log(age);            
+    let isStudent = true; console.log(isStudent);   
+    let result; console.log(result);              
+    let value = null;  console.log(value);            
+    let person = {name:"Ravi"};  console.log(person);  
+    let numbers = [10, 20, 30];  console.log(numbers); 
+    // global scope
+    console.log("\nglobal scope:");
+    let college = "RGUKT";
+    function showCollege() {
+        console.log(college);
+    }
+    showCollege();
+    // function scope
+    console.log("function scope: ");
+    function display() {
+    var message = "Hello";
+    console.log(message);
+    }
+    display();
+    // Block-scoped
+    console.log("Block scope: ");
+    if (true) {
+    let marks = 95;
+    console.log(marks);
+    }
+    // console.log(marks); // ReferenceError
 </code>
 </pre>
                 </div>
                 <div class="output">
+                    <p>Console</p>
                     <pre id="op1"></pre>
                 </div>
             </article>
         </section>
+
+
         <!-- section for functions -->
         <section id="Functions">
             <h2 class="heading"> JavaScript Functions </h2>
-            <div class="notes"></div>
+            <div class="notes">
+                <h5>Function:</h5>
+                <p>A function is a reusable block of code designed to perform a particular task. Functions help us organize code, avoid repetition and make programs easier to maintain.</p>
+                <h5>Function Declaration:</h5>
+                <p>A function can be declared using the <span>function</span> keyword, followed by its name, parentheses and a block of code.</p>
+                <p>
+                    <b>Syntax:</b><br>
+                    <i>function functionName() {</i><br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;// statements<br> }
+                </p>
+                <p><b>Function Calling:</b><br>
+                    <i>Calling a function means executing the code inside it.</i><br>
+                    <i>A function is called using its name followed by parentheses.</i>
+                </p>
+
+                <h5>Parameters and Arguments:</h5>
+                <p><b>Parameters:</b> Variables specified inside the function definition to receive values.</p>
+                <p><b>Arguments:</b> Actual values passed to a function when it is called.</p>
+
+                <h5>Return Statement:</h5>
+                <p>The <span>return</span> statement sends a value back from a function to the place where it was called.<br>
+                    <i>It also stops the execution of that function.</i><br>
+                    <i>If no return statement is specified, the function returns undefined.</i>
+                </p>
+                <h5>Types of Functions:</h5>
+                <p><b>Function Declaration:</b><br>
+                    <i>Declared using the function keyword and a function name.</i><br>
+                    <i>Can be called before its declaration due to function hoisting.</i>
+                </p>
+                <p><b>Function Expression:</b><br>
+                    <i>A function stored inside a variable.</i><br>
+                    <i>It can be anonymous (without a function name).</i><br>
+                    <i>Cannot be accessed before initialization when declared using const or let.</i>
+                </p>
+                <p><b>Arrow Function:</b><br>
+                    <i>Introduced in ES6.</i><br>
+                    <i>Uses the <span>=></span> symbol.</i><br>
+                    <i>Provides a shorter syntax for writing functions.</i><br>
+                    <i>Does not have its own this value.</i>
+                </p>
+
+                <h5>Default Parameters:</h5>
+                <p>Default parameters provide a default value when an argument is not supplied or is undefined.</p>
+
+                <h5>Rest Parameters:</h5>
+                <p>The <span>...</span> rest operator collects multiple arguments into a single array.<br>
+                     <i>It must be the last parameter in a function definition.</i>
+                </p>
+                <h5>Callback Function:</h5>
+                <p>A callback is a function passed as an argument to another function. It is executed by the receiving function.</p>
+
+                <h5>Anonymous Function:</h5>
+                <p>A function without a name is called an anonymous function. It is commonly used in function expressions and callbacks.</p>
+
+                <h5>Recursive Function:</h5>
+                <p>A recursive function is a function that calls itself to solve a problem.<br>
+                    <i>It must have a base condition to stop repeated calls.</i>
+                </p>        
+                <h5>Important Points:</h5>
+                <p>
+                    <i>Functions can accept zero or more parameters.</i><br>
+                    <i>Functions can return values.</i><br>
+                    <i>Variables declared inside a function are generally local to that function.</i><br>
+                    <i>Function declarations are hoisted.</i><br>
+                    <i>JavaScript functions are first-class objects, meaning they can be stored in variables, passed as arguments and returned from other functions.</i>
+                </p>
+            </div>
             <article class="example">
                 <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>  
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+<pre><code>
+    // Function declaration
+    function greet() {
+        console.log("Hello JavaScript!");
+    }
+    greet();
+
+    // Parameters and arguments
+    function add(a, b) {
+        console.log("Sum:", a + b);
+    }
+    add(10, 20);
+
+    // Return statement
+    function multiply(a, b) {
+        return a * b;
+    }
+    let product = multiply(5, 4);
+    console.log("Product:", product);
+
+    // Function expression
+    const subtract = function(a, b) {
+        return a - b;
+    };
+    console.log("Difference:", subtract(20, 5));
+
+    // Arrow function
+    const square = (n) => n * n;
+    console.log("Square:", square(5));
+
+    // Default parameters
+    function welcome(name = "Guest") {
+        console.log("Welcome", name);
+    }
+    welcome("Kalpana");
+    welcome();
+
+    // Rest parameters
+    function total(...numbers) {
+        let sum = 0;
+        for (let n of numbers) {
+            sum += n;
+        }
+        console.log("Total:", sum);
+    }
+    total(10, 20, 30, 40);
+
+    // Anonymous function
+    const message = function() {
+        console.log("Learning Functions");
+    };
+    message();
+
+    // Callback function
+    function showResult(callback) {
+        callback();
+    }
+    showResult(function() {
+        console.log("Callback executed!");
+    });
+
+    // Recursive function
+    function factorial(n) {
+        if (n <= 1) return 1;
+        return n * factorial(n - 1);
+    }
+    console.log("Factorial:", factorial(5));
+</code>
+</pre>
                 </div>
-                <div class="output"></div>
+                <div class="output">
+                    <p>Console</p>
+                    <pre id="op2"></pre>
+                </div>
             </article>
         </section>
         <!-- section for Events -->
         <section id="Events">
             <h2 class="heading"> JavaScript Events </h2>
-            <div class="notes"></div>
+            <div class="notes">
+                <h5>JavaScript Events:</h5>
+                <p>An event is an action or occurrence that happens in a web page. JavaScript events allow us to respond to user interactions such as clicking buttons, typing text, moving the mouse and submitting forms.</p>
+
+                <h5>Event Handling:</h5>
+                <p>Event handling is the process of executing JavaScript code when a particular event occurs.</p>
+
+                <h5>Types of Events:</h5>
+
+                <p><b>1. Mouse Events:</b><br>
+                    <i><span>click:</span> Occurs when an element is clicked.</i><br>
+                    <i><span>dblclick:</span> Occurs when an element is double-clicked.</i><br>
+                    <i><span>mouseover:</span> Occurs when the mouse pointer enters an element.</i><br>
+                    <i><span>mouseout:</span> Occurs when the mouse pointer leaves an element.</i><br>
+                    <i><span>mousedown:</span> Occurs when a mouse button is pressed.</i><br>
+                    <i><span>mouseup:</span> Occurs when a mouse button is released.</i>
+                </p>
+
+                <p><b>2. Keyboard Events:</b><br>
+                    <i><span>keydown:</span> Occurs when a keyboard key is pressed.</i><br>
+                    <i><span>keyup:</span> Occurs when a keyboard key is released.</i>
+                </p>
+
+                <p><b>3. Form Events:</b><br>
+                    <i><span>submit:</span> Occurs when a form is submitted.</i><br>
+                    <i><span>input:</span> Occurs whenever the value of an input changes.</i><br>
+                    <i><span>change:</span> Occurs when an input value is changed and committed.</i><br>
+                    <i><span>focus:</span> Occurs when an input receives focus.</i><br>
+                    <i><span>blur:</span> Occurs when an input loses focus.</i>
+                </p>
+
+                <p><b>4. Window Events:</b><br>
+                    <i><span>load:</span> Occurs when the page and its dependent resources finish loading.</i><br>
+                    <i><span>resize:</span> Occurs when the browser window is resized.</i><br>
+                    <i><span>scroll:</span> Occurs when the page is scrolled.</i>
+                </p>
+
+                <h5>Methods of Handling Events:</h5>
+
+                <p><b>1. Inline Event Handling:</b><br>
+                    <i>Events are specified directly inside HTML elements using event attributes.</i><br>
+                    <i>Example: onclick="myFunction()"</i>
+                </p>
+
+                <p><b>2. DOM Event Property:</b><br>
+                    <i>Events are assigned using JavaScript event properties.</i><br>
+                    <i>Example: button.onclick = function() { }</i><br>
+                    <i>Assigning another handler replaces the previous handler for that property.</i>
+                </p>
+
+                <p><b>3. addEventListener():</b><br>
+                    <i>Attaches an event handler to an HTML element.</i><br>
+                    <i>Syntax: element.addEventListener("event", function)</i><br>
+                    <i>Multiple event listeners can be attached to the same element.</i>
+                </p>
+
+                <h5>Event Object:</h5>
+                <p>An event object contains information about an event. It is automatically passed to the event handler.<br>
+                    <i><span>event.target:</span> Returns the element that triggered the event.</i><br>
+                    <i><span>event.type:</span> Returns the event type.</i><br>
+                    <i><span>event.key:</span> Returns the keyboard key involved in a keyboard event.</i>
+                </p>
+                <h5>Event Propagation:</h5>
+                <p>Event propagation describes how an event travels through the DOM tree.<br>
+                    <i><span>Capturing:</span> Event travels from the outer element towards the target.</i><br>
+                    <i><span>Target:</span> Event reaches the element that triggered it.</i><br>
+                    <i><span>Bubbling:</span> Event travels from the target towards its parent elements.</i>
+                </p>
+                <h5>Important Methods:</h5>
+                <p>
+                    <i><span>preventDefault():</span> Prevents the browser's default action.</i><br>
+                    <i><span>stopPropagation():</span> Stops the event from propagating further.</i><br>
+                    <i><span>removeEventListener():</span> Removes a previously registered event listener.
+                    </i>
+                </p>
+            </div>
             <article class="example">
                 <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
-                </div>
-                <div class="output"></div>
-            </article>
-        </section>
+                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
+<pre><code>
+    &lt;!-- Click event --&gt;
+    &lt;button id="clickBtn"&gt;Click Me&lt;/button&gt;
+
+    &lt;!-- Double click event --&gt;
+    &lt;button id="doubleBtn"&gt;Double Click&lt;/button&gt;
+
+    &lt;!-- Mouse events --&gt;
+    &lt;div id="mouseBox"&gt;Hover Over Me&lt;/div&gt;
+
+    &lt;!-- Keyboard events --&gt;
+    &lt;input type="text" id="keyInput" placeholder="Type something"&gt;
+
+    &lt;!-- Input event --&gt;
+    &lt;input type="text" id="textInput" placeholder="Enter your name"&gt;
+    &lt;p id="liveText"&gt;Your text appears here&lt;/p&gt;
+
+    &lt;!-- Change event --&gt;
+    &lt;select id="colorSelect"&gt;
+        &lt;option value=""&gt;Choose a color&lt;/option&gt;
+        &lt;option value="red"&gt;Red&lt;/option&gt;
+        &lt;option value="blue"&gt;Blue&lt;/option&gt;
+        &lt;option value="green"&gt;Green&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;!-- Focus and blur events --&gt;
+    &lt;input type="text" id="focusInput" placeholder="Focus on me"&gt;
+
+    &lt;!-- Form submit event --&gt;
+    &lt;form id="myForm"&gt;
+        &lt;input type="text" id="username" placeholder="Your name" required&gt;
+        &lt;button type="submit"&gt;Submit&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;!-- Event object --&gt;
+    &lt;button id="eventBtn"&gt;Check Event&lt;/button&gt;
+
+    &lt;!-- Event propagation --&gt;
+    &lt;div id="parent"&gt;
+        Parent
+        &lt;button id="child"&gt;Child&lt;/button&gt;
+    &lt;/div&gt;
+</code>
+</pre>
+            </div>
+            <div class="output">
+                <p>Sample Content</p><br>
+                <div class="event-demo" id="eventdemo">
+                    <h4>Try JavaScript Events</h4>
+                    <button id="clickBtn">Click Me</button>
+                    <button id="doubleBtn">Double Click</button>
+                    <div id="mouseBox">Hover Over Me</div>
+                    <input type="text" id="keyInput" placeholder="Press a key">
+                    <input type="text" id="textInput" placeholder="Enter your name">
+                    <p id="liveText">Your text appears here</p>
+                    <select id="colorSelect">
+                        <option value="">Choose a color</option>
+                        <option value="red">Red</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                    </select>
+                    <input type="text" id="focusInput" placeholder="Focus on me">
+                    <form id="myForm">
+                        <input type="text" id="username" placeholder="Your name" required>
+                        <button type="submit">Submit</button>
+                    </form>
+                    <button id="eventBtn">Check Event</button>
+                    <div id="parent">
+                        Parent
+                        <button id="child">Child</button>
+                    </div>
+                </div><br><br>
+                <p>Console</p>
+                <pre id="op3"></pre>
+            </div>
+        </article>
         <!-- section for triggers -->
         <section id="Event-Triggers">
-            <h2 class="heading"> JavaScript Event Triggers and Event </h2>
-            <div class="notes"></div>
+            <h2 class="heading">JavaScript Event Triggers</h2>
+            <div class="notes">
+
+                <p><b>Event Trigger:</b> An event trigger is an action or condition that causes an event handler to execute.</p>
+
+                <p><b>1. User-Triggered Events</b><br>
+                    <i><span>Mouse Interaction</span> Clicking, hovering or pressing a mouse button triggers events.</i><br>
+                    <i><span>Keyboard Interaction</span> Pressing or releasing keys triggers keyboard events.</i><br>
+                    <i><span>Form Interaction</span> Typing, selecting or submitting form data triggers events.</i><br>
+                    <i><span>Touch Interaction</span> Touching or moving a finger on a touchscreen triggers touch events.</i><br>
+                </p>
+
+                <p><b>2. Browser-Triggered Events</b><br>
+                    <i><span>Page Loading</span> Triggers when a webpage or resource finishes loading.</i><br>
+                    <i><span>Window Resizing</span> Triggers when the browser window size changes.</i><br>
+                    <i><span>Page Scrolling</span> Triggers when the user scrolls through a page.</i><br>
+                    <i><span>Network State</span> Triggers when the browser goes online or offline.</i><br>
+                </p>
+
+                <p><b>3. Programmatically Triggering Events</b><br>
+                    JavaScript can trigger events without direct user interaction.<br>
+                    <i><span>element.click()</span> Programmatically triggers a click event.</i><br>
+                    <i><span>dispatchEvent()</span> Manually dispatches an event on an element.</i><br>
+                </p>
+
+                <p><b>4. Event Listener Execution</b><br>
+                    <i><span>Event Target</span> The element on which the event occurs.</i><br>
+                    <i><span>Event Handler</span> The function that executes when the event occurs.</i><br>
+                    <i><span>Event Listener</span> Registers a function to listen for a particular event.</i><br>
+                </p>
+
+                <p><b>5. Triggering an Event Using JavaScript</b></p>
+                <p>Example: A button click can be triggered programmatically.</p>
+
+                <p><b>6. Custom Events</b><br>
+                    Developers can create their own events for application-specific actions.<br>
+                    <i><span>CustomEvent()</span> Creates a custom event.</i><br>
+                    <i><span>dispatchEvent()</span> Dispatches the created custom event.</i><br>
+                </p>
+
+                <p><b>7. Important Points</b><br>
+                    <i> An event trigger causes an event to occur.</i><br>
+                    <i> An event listener waits for a particular event.</i><br>
+                    <i> An event handler contains the code executed when the event occurs.</i><br>
+                    <i> Events can be triggered by users, browsers or JavaScript code.</i><br>
+                    <i>Programmatically dispatched events are not identical to real user interactions.</i><br>
+                </p>
+            </div>
             <article class="example">
                 <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn" onclick="Optdisplay()"></i></div>
-                </div>
-                <div class="output"></div>
+                    <div class="inputdots">
+                        <i class="fa-solid fa-play run-btn"></i>
+                    </div>
+<pre><code>
+// Programmatically trigger click
+const btn = document.getElementById("triggerBtn");
+
+btn.addEventListener("click", function() {
+    console.log("Button clicked!");
+});
+
+btn.click();
+
+// Custom event
+const customEvent = new Event("myEvent");
+
+btn.addEventListener("myEvent", function() {
+    console.log("Custom event triggered!");
+});
+
+btn.dispatchEvent(customEvent);
+</code></pre>
+                    </div>
+                    <div class="output">
+                        <p>Sample Content</p>
+
+                        <div class="trigger-demo">
+                            <button id="triggerBtn">Trigger Click</button>
+                        </div>
+
+                        <p>Console</p>
+                        <pre id="op5"></pre>
+                    </div>
             </article>
         </section>
         <!-- section for popup-boxes -->
         <section id="Popup-boxes">
-            <h2 class="heading"> JavaScript Popup Boxes </h2>
-            <div class="notes"></div>
+            <h2 class="heading">JavaScript Popup Boxes</h2>
+
+            <div class="notes">
+
+                <p><b>Popup Boxes:</b> JavaScript provides built-in popup methods to display messages, receive input and get confirmation from users.</p>
+
+                <p><b>1. Alert Box</b><br>
+                    <i><span>alert()</span> Displays a message with an OK button.</i><br>
+                    <i><span>Purpose</span> Used to show notifications or important information.</i><br>
+                </p>
+
+                <p><b>2. Confirm Box</b><br>
+                    <i><span>confirm()</span> Displays a message with OK and Cancel buttons.</i><br>
+                    <i><span>Return Value</span> Returns true if OK is clicked, otherwise false.</i><br>
+                    <i><span>Purpose</span> Used to get confirmation from users.</i><br>
+                </p>
+
+                <p><b>3. Prompt Box</b><br>
+                    <i><span>prompt()</span> Displays a message with an input field.</i><br>
+                    <i><span>Return Value</span> Returns the entered text or null if Cancel is clicked.</i><br>
+                    <i><span>Purpose</span> Used to collect simple input from users.</i><br>
+                </p>
+                <p><b>4. Important Points</b><br>
+                    <i>Popup boxes are built-in browser dialog boxes.</i><br>
+                    <i>They interrupt normal interaction until dismissed.</i><br>
+                    <i>Their appearance depends on the browser.</i><br>
+                    <i>They are synchronous, meaning JavaScript waits until the dialog is closed.</i><br>
+                    <i>Avoid using too many popup boxes.</i><br>
+                </p>
+            </div>
             <article class="example">
                 <div class="input">
-                    <div class="inputdots"><i class="fa-solid fa-play run-btn"></i></div>
-                </div>
-                <div class="output"></div>
-            </article>
+                    <div class="inputdots">
+                        <i class="fa-solid fa-play run-btn"></i>
+                    </div>
+<pre><code>
+// Alert box
+alert("Welcome to JavaScript!");
+
+// Confirm box
+let answer = confirm("Do you want to continue?");
+console.log("Confirmation:", answer);
+
+// Prompt box
+let username = prompt("Enter your name:");
+console.log("Name:", username);
+</code></pre>
+                    </div>
+                    <div class="output">
+                        <p>Try Popup Boxes</p>
+                        <div class="popup-demo">
+                            <button id="alertBtn">Alert Box</button>
+                            <button id="confirmBtn">Confirm Box</button>
+                            <button id="promptBtn">Prompt Box</button>
+                        </div>
+                        <p>Console</p>
+                        <pre id="op6"></pre>
+                    </div>
+                </article>
         </section>
         <!-- section for application -->
         <section id="useCase">
@@ -114,5 +606,12 @@
         <button id="totop"><i class="fa-solid fa-angles-up"></i></button>
     </main> 
     <script src="js/script.js" defer></script>
+    <script src="js/variable.js" defer></script>
+    <script src="js/events.js" defer></script>
+    <script src="js/functions.js" defer></script>
+    <script src="js/triggers.js" defer></script>
+    <script src="js/popups.js" defer></script>
+    <script src="js/application.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
 </body>
 </html>
