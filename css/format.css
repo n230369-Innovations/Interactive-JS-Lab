@@ -171,10 +171,10 @@ section .heading{
     margin-bottom: 10px;
 }
 .notes p b{
-    background-color: rgb(233, 233, 226);
+    background-color: rgb(255, 224, 85);
 }
 .notes p span{
-    background-color:  rgb(226, 232, 230);
+    background-color:  rgb(105, 238, 4);
         border-radius: 2px;
 }
 .notes p i::before {
@@ -268,6 +268,8 @@ footer {
     background: var(--content);
     color: var(--bg);
     font-size: 14px;
+    position: relative;
+    bottom: -40px;
 }
 #totop{
     display: none;

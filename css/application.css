@@ -20,7 +20,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 15px 25px;
-    background: rgb(228, 247, 245);
+    background: rgb(180, 239, 255);
 }
 
 .apphead h3 {
@@ -225,10 +225,30 @@
 .bill h3 {
     color: var(--content);
 }
+#placeorder,#billbtn{
+    padding: 10px;
+    color:var(--bg);
+    background-color:var(--content);
+    border:none;
+    border-radius: 3px;
+    width:40%;
+}
+#placeorder:disabled{
+    opacity: 0.5;
+    cursor: none;
+}
+.placeorderContain{
+    display: flex;
+    justify-content: space-around;
 
+}
+.placeorderContain p{
+    color:var(--content);
+    margin:10px;
+    display: none;
+}
 /* Mobile */
 @media (max-width: 600px) {
-
     .app {
         width: 95%;
         margin-bottom: -25px;
@@ -262,5 +282,8 @@
 
     .cartitems {
         max-height: 250px;
+    }
+    .placeorderContain p{
+        font-size: 12px;
     }
 }

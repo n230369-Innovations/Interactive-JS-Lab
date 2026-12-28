@@ -23,17 +23,16 @@ runButtons.forEach((btn) => {
 });
 // ____________ to top________
 const totop = document.getElementById("totop");
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-        totop.style.display = "block";
-    } else {
-        totop.style.display = "none";
-    } 
+
+window.addEventListener("scroll", () => {
+    totop.style.display = window.scrollY > 300
+        ? "block"
+        : "none";
 });
-totop.addEventListener('click', () => {
+
+totop.addEventListener("click", () => {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 });
-// ___________

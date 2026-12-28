@@ -4,9 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Canteen Ordering</title>
-    <!-- cdn -->
+    <!-- awesome fonts cdn -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- aos cdn -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- typewriter cdn -->
+     <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+     <!-- vinilla tilt -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
     <!-- css -->
     <link rel="stylesheet" href="css/format.css">
     <link rel="stylesheet" href="css/responsive.css">
@@ -40,7 +46,7 @@
                 </lottie-player>
             </div>
             <div class="hero-content" data-aos="fade-up">
-                <h1>JavaScript makes web alive.</h1>
+                <h1 id="hero-msg"></h1>
                 <p>Explore how code turns ideas into interactive experiences.</p>
                 <a href="#useCase" class="hero-btn">
                     Explore
@@ -599,7 +605,7 @@ console.log("Name:", username);
             <div class="app">
 
                 <div class="apphead">
-                    <h3><i class="fa-solid fa-burger"></i> Food Court</h3>
+                    <h3 id="applogo"><i class="fa-solid fa-burger"></i> Food Court</h3>
                     <button id="cartBtn" class="cartbtn">
                         <i class="fa-solid fa-cart-shopping"></i>
                         <span id="cartCount">0</span>
@@ -703,7 +709,11 @@ console.log("Name:", username);
                         </div>
 
                     </div>
-
+                    <div class="placeorderContain">
+                        <button id="billbtn">Bill</button>
+                        <button name="PlaceOrder" id="placeorder" disabled>Place-Order</button>
+                        <p class="response" id="response">Order placed successfully</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -719,6 +729,7 @@ console.log("Name:", username);
     <script src="js/triggers.js" defer></script>
     <script src="js/popups.js" defer></script>
     <script src="js/application.js" defer></script>
+    <script src="js/typewritter.js" defer></script>
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script> AOS.init(); </script>
